@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập & Kiểm Tra KHTN 6 - Kết Nối Tri Thức (THCS Đak Đoa)</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --primary: #1b4d3e;
+    --primary-light: #2d6a57;
+    --primary-soft: #eef5f2;
+    --accent: #b85d19;
+    --accent-soft: #fdf4ec;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --bg: #f4f6f5;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #52606d;
+    --border: #d9e2ec;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(27, 77, 62, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #103329 100%);
+    color: #fff;
+    padding: 18px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .school-tag {
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    font-weight: 600;
+  }
+  header h1 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+    font-size: 14px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 18px;
+  }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 18px;
+  }
+  .btn-accent:hover { filter: brightness(1.08); }
+  .btn-outline {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 8px 14px;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.25); }
+  .btn-light {
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+  }
+  .btn-light:hover { background: var(--primary-soft); }
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+    padding: 8px 14px;
+  }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+
+  .container {
+    max-width: 1120px;
+    margin: 22px auto 0;
+    padding: 0 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .form-group {
+    margin-bottom: 14px;
+  }
+  label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary-light);
+    border-color: var(--primary-light);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-green { background: var(--primary-soft); color: var(--primary); }
+  .badge-amber { background: var(--accent-soft); color: var(--accent); }
+  .badge-red { background: var(--danger-soft); color: var(--danger); }
+
+  /* Exam Top Bar */
+  .exam-sticky {
+    position: sticky;
+    top: 68px;
+    z-index: 90;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .timer-box {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-box.warning {
+    background: var(--danger-soft);
+    color: var(--danger);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.65; } }
+
+  .tab-alert-box {
+    background: var(--accent-soft);
+    border: 1px solid #f3c69f;
+    color: #8a430c;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .section-banner {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 22px 0 12px;
+    font-size: 15px;
+  }
+
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 15px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .opt-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+  }
+  .opt-item:hover { background: var(--primary-soft); }
+  .opt-item input { accent-color: var(--primary); }
+
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .tf-table th, .tf-table td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+  }
+  .tf-table th {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .tf-table td.center, .tf-table th.center {
+    text-align: center;
+    width: 82px;
+  }
+
+  .short-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 380px;
+  }
+
+  /* Result & Review */
+  .score-hero {
+    text-align: center;
+    padding: 20px;
+    background: var(--primary-soft);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+  }
+  .score-big {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .explain-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+  }
+  .explain-ok { background: var(--success-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .explain-no { background: var(--danger-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* Admin Tabs & Tables */
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: #eef2f6;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.data-table th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  table.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .bar-chart {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    align-items: end;
+    height: 170px;
+    padding: 16px 12px 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar-fill {
+    width: 100%;
+    max-width: 54px;
+    background: var(--primary-light);
+    border-radius: 6px 6px 0 0;
+    min-height: 4px;
+    transition: height 0.3s ease;
+  }
+  .bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+    text-align: center;
+  }
+  .bar-val {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 3px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: var(--radius);
+    max-width: 440px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="school-tag">Trường THCS Đak Đoa • Tổ KHTN • Kết Nối Tri Thức</div>
+      <h1>Hệ Thống Ôn Tập & Kiểm Tra KHTN 6 (2026–2027)</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline btn-sm" id="btnGoHome">Trang làm bài</button>
+      <button class="btn-outline btn-sm" id="btnOpenAdmin">Quản lý giáo viên</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- VIEW 1: STUDENT LOBBY -->
+  <section id="viewLobby">
+    <div class="card">
+      <div class="card-title">Thông tin học sinh & Chọn bài kiểm tra</div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="stuName">Họ và tên học sinh *</label>
+          <input type="text" id="stuName" placeholder="Ví dụ: Nguyễn Minh Anh">
+        </div>
+        <div class="form-group">
+          <label for="stuClass">Lớp *</label>
+          <select id="stuClass">
+            <option value="">-- Chọn lớp --</option>
+            <option value="6.1">6.1</option>
+            <option value="6.2">6.2</option>
+            <option value="6.3">6.3</option>
+            <option value="6.4">6.4</option>
+            <option value="6.5">6.5</option>
+            <option value="6.6">6.6</option>
+            <option value="6.7">6.7</option>
+            <option value="6.8">6.8</option>
+            <option value="6.9">6.9</option>
+            <option value="6.10">6.10</option>
+            <option value="Khác">Lớp khác...</option>
+          </select>
+          <input type="text" id="stuClassCustom" class="hidden" style="margin-top:8px;" placeholder="Nhập tên lớp (vd: 6.11)">
+        </div>
+        <div class="form-group">
+          <label for="examSelect">Chọn bài ôn tập / kiểm tra (45 phút)</label>
+          <select id="examSelect"></select>
+        </div>
+      </div>
+
+      <div id="examSummaryBox" style="background:var(--primary-soft);padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:13.5px;"></div>
+
+      <div class="flex-row" style="justify-content:space-between;">
+        <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:500;">
+          <input type="checkbox" id="quickTestMode">
+          <span>Chế độ chạy thử nhanh <b>1 phút</b> (dành cho GV kiểm tra đồng hồ & tự thu bài)</span>
+        </label>
+        <button class="btn-primary" id="btnStartExam">Bắt đầu làm bài</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Quy định làm bài & Chống gian lận</div>
+      <ul style="padding-left:20px;font-size:14px;display:grid;gap:6px;">
+        <li>Mỗi đề gồm 3 phần: <b>Phần I (Trắc nghiệm nhiều lựa chọn)</b>, <b>Phần II (Trắc nghiệm Đúng/Sai)</b> và <b>Phần III (Trả lời ngắn)</b>, bám sát nội dung ôn tập KHTN 6 (Kết nối tri thức).</li>
+        <li>Hệ thống tự động <b>trộn thứ tự câu hỏi</b> và <b>đảo phương án</b> cho từng lượt làm bài.</li>
+        <li><b>Hạn chế gian lận:</b> Nếu học sinh rời tab hoặc chuyển sang cửa sổ/ứng dụng khác <b>đủ 3 lần</b>, hệ thống sẽ <b>tự động khóa và thu bài</b>.</li>
+        <li>Sau khi nộp bài, điểm số và lời giải chi tiết sẽ hiển thị ngay lập tức; kết quả cũng được lưu để giáo viên thống kê và xuất file Excel.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VIEW 2: EXAM ROOM -->
+  <section id="viewExam" class="hidden">
+    <div class="exam-sticky">
+      <div>
+        <div style="font-weight:700;color:var(--primary);" id="activeExamTitle"></div>
+        <div class="muted" id="activeStudentInfo"></div>
+      </div>
+      <div class="flex-row">
+        <div class="tab-alert-box" id="tabViolationBadge">Rời tab: 0 / 3 lần</div>
+        <div class="timer-box" id="timerDisplay">45:00</div>
+        <button class="btn-accent" id="btnSubmitExam">Nộp bài</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="card" style="text-align:center;">
+      <p class="muted" style="margin-bottom:12px;">Kiểm tra kỹ các câu trả lời trước khi nộp bài.</p>
+      <button class="btn-primary" id="btnSubmitExamBottom" style="padding:12px 28px;font-size:15px;">Hoàn thành & Nộp bài</button>
+    </div>
+  </section>
+
+  <!-- VIEW 3: RESULT & REVIEW -->
+  <section id="viewResult" class="hidden">
+    <div class="card">
+      <div class="score-hero">
+        <div class="muted" id="resMetaText"></div>
+        <div class="score-big" id="resScoreText">0.00 / 10</div>
+        <div id="resStatusBadge" style="margin-top:8px;"></div>
+        <div class="muted" id="resBreakdownText" style="margin-top:8px;"></div>
+      </div>
+      <div class="flex-row" style="justify-content:center;margin-bottom:12px;">
+        <button class="btn-primary" id="btnBackToLobby">Làm bài khác / Quay lại trang chủ</button>
+      </div>
+    </div>
+    <div id="reviewContainer"></div>
+  </section>
+
+  <!-- VIEW 4: TEACHER ADMIN -->
+  <section id="viewAdmin" class="hidden">
+    <div class="card">
+      <div class="flex-row" style="justify-content:space-between;margin-bottom:14px;">
+        <div class="card-title" style="margin:0;">Khu vực Quản lý Giáo viên (GVBM: Phan Thị Mỹ Giang)</div>
+        <button class="btn-light btn-sm" id="btnLockAdmin">Khóa khu vực quản lý</button>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-admintab="stats">Thống kê & Xuất Excel</button>
+        <button class="tab-btn" data-admintab="exams">Quản lý 3 Đề & Nhập Excel</button>
+        <button class="tab-btn" data-admintab="audit">Ban Kiểm Định Đề</button>
+        <button class="tab-btn" data-admintab="settings">Mật khẩu & Đồng bộ Sheets</button>
+      </div>
+
+      <!-- ADMIN TAB 1: STATS -->
+      <div id="adminTab-stats">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label for="filterExam">Lọc theo bài kiểm tra</label>
+            <select id="filterExam">
+              <option value="ALL">Tất cả bài kiểm tra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filterClass">Lọc theo lớp</label>
+            <select id="filterClass">
+              <option value="ALL">Tất cả các lớp</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;gap:8px;">
+            <button class="btn-primary" id="btnExportExcel" style="width:100%;">Xuất file Excel (.xlsx)</button>
+          </div>
+        </div>
+
+        <div class="bar-chart" id="scoreChart"></div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="resultsTable">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Lớp</th>
+                <th>Bài kiểm tra</th>
+                <th>Điểm</th>
+                <th>Trạng thái nộp</th>
+                <th>Rời tab</th>
+                <th>Thời gian nộp</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: EXAMS & EXCEL IMPORT -->
+      <div id="adminTab-exams" class="hidden">
+        <div class="flex-row" style="margin-bottom:16px;">
+          <button class="btn-primary btn-sm" id="btnDownloadTemplate">Tải file Excel mẫu (.xlsx)</button>
+          <label class="btn-accent btn-sm" style="margin:0;cursor:pointer;">
+            Nhập câu hỏi từ file Excel (.xlsx)
+            <input type="file" id="excelImportInput" accept=".xlsx,.xls" class="hidden">
+          </label>
+          <button class="btn-light btn-sm" id="btnResetDefaultExams">Khôi phục 3 đề chuẩn mặc định</button>
+        </div>
+        <p class="muted" style="margin-bottom:14px;">
+          Khi nhập file Excel, các câu hỏi sẽ được nạp vào đề đang chọn bên dưới (hỗ trợ cả 3 dạng: <b>MCQ</b> nhiều lựa chọn, <b>TF</b> đúng/sai 4 ý phân tách bởi dấu <code>|</code>, và <b>SHORT</b> trả lời ngắn).
+        </p>
+        <div class="form-group" style="max-width:420px;">
+          <label for="adminExamSelect">Chọn đề để xem / chỉnh sửa câu hỏi</label>
+          <select id="adminExamSelect"></select>
+        </div>
+        <div id="adminQuestionList"></div>
+      </div>
+
+      <!-- ADMIN TAB 3: AUDIT BOARD -->
+      <div id="adminTab-audit" class="hidden">
+        <div style="background:var(--primary-soft);padding:14px 16px;border-radius:10px;margin-bottom:16px;">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:6px;">Quyết định & Biên bản Kiểm định nội bộ 3 Đề Ôn tập KHTN 6 (HK I, 2026–2027)</div>
+          <p style="font-size:13.5px;margin-bottom:8px;">
+            <b>Ban Kiểm định:</b> Tổ trưởng chuyên môn KHTN (Chủ tịch Hội đồng) – GVBM Phan Thị Mỹ Giang (Người biên soạn) – Tổ viên phụ trách Vật lí / Hóa học / Sinh học (Phản biện nội dung & ma trận).
+          </p>
+          <p style="font-size:13.5px;">
+            <b>Kết luận thẩm định:</b> Cả 03 đề đều bám sát chương trình KHTN 6 (Kết nối tri thức với cuộc sống), phân bố hợp lí giữa Vật lí – Hóa học – Sinh học và các mức độ Nhận biết – Thông hiểu – Vận dụng; các câu dài trong đề ôn tập gốc đã được rút gọn rõ ý, dễ hiểu cho học sinh lớp 6; đáp án và lời giải đã đối chiếu khớp 100%.
+          </p>
+        </div>
+        <div id="auditCards"></div>
+      </div>
+
+      <!-- ADMIN TAB 4: SETTINGS & GOOGLE SHEETS -->
+      <div id="adminTab-settings" class="hidden">
+        <div class="grid-2">
+          <div class="card" style="box-shadow:none;background:#f8fafc;">
+            <div class="card-title">Đổi mật khẩu khu vực giáo viên</div>
+            <div class="form-group">
+              <label for="newAdminPass">Mật khẩu mới</label>
+              <input type="password" id="newAdminPass" placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)">
+            </div>
+            <button class="btn-primary btn-sm" id="btnSavePass">Lưu mật khẩu mới</button>
+          </div>
+
+          <div class="card" style="box-shadow:none;background:#f8fafc;">
+            <div class="card-title">Kết nối Google Sheets thu điểm tự động</div>
+            <div class="form-group">
+              <label for="sheetsWebhookUrl">URL Google Apps Script Web App</label>
+              <input type="text" id="sheetsWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <button class="btn-primary btn-sm" id="btnSaveWebhook">Lưu URL Google Sheets</button>
+          </div>
+        </div>
+
+        <div class="card" style="box-shadow:none;background:#f8fafc;">
+          <div class="card-title">Mã Google Apps Script mẫu (dán vào Extensions &gt; Apps Script trong Google Sheets)</div>
+          <pre style="background:#1e293b;color:#f8fafc;padding:14px;border-radius:8px;overflow-x:auto;font-size:12.5px;">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Diem_KHTN6")
+    || SpreadsheetApp.getActiveSpreadsheet().insertSheet("Diem_KHTN6");
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Họ và tên", "Lớp", "Bài kiểm tra", "Điểm", "Trạng thái", "Số lần rời tab", "Thời gian nộp"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.studentName, data.studentClass, data.examTitle,
+    data.score, data.status, data.tabViolations, data.submittedAt
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ok: true}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="modal-backdrop" id="passwordModal">
+  <div class="modal-card">
+    <div class="card-title">Xác thực Giáo viên</div>
+    <p class="muted" style="margin-bottom:12px;">Nhập mật khẩu để truy cập khu vực quản lý, thống kê, xuất Excel và kiểm định đề (mặc định: <code>gv1234</code>).</p>
+    <div class="form-group">
+      <label for="adminPassInput">Mật khẩu</label>
+      <input type="password" id="adminPassInput" placeholder="Nhập mật khẩu...">
+      <div id="passErrorText" class="badge badge-red hidden" style="margin-top:8px;">Mật khẩu chưa đúng!</div>
+    </div>
+    <div class="flex-row" style="justify-content:flex-end;">
+      <button class="btn-light btn-sm" id="btnCancelPass">Hủy</button>
+      <button class="btn-primary btn-sm" id="btnConfirmPass">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_EXAMS = [
+  {
+    id: "DE_01",
+    title: "Đề Ôn Tập & Kiểm Tra 01 – Tổng Hợp Cuối Kì I (Vật lí – Hóa học – Sinh học)",
+    durationMinutes: 45,
+    auditNote: "Đề 01 cân đối 3 phân môn (Vật lí, Hóa học, Sinh học) với đủ 3 dạng: Trắc nghiệm nhiều lựa chọn, Đúng/Sai và Trả lời ngắn; các câu hỏi được rút gọn rõ ý, bám sát ma trận ôn tập.",
+    questions: [
+      {
+        id: "D1_Q1", type: "mcq", subject: "Vật lí", topic: "Đo chiều dài, khối lượng, thời gian, nhiệt độ", level: "Nhận biết",
+        text: "Đơn vị nào sau đây KHÔNG phải là đơn vị đo khối lượng?",
+        options: ["Mét (m)", "Gam (g)", "Tấn", "Miligam (mg)"],
+        answer: "Mét (m)",
+        explain: "Mét (m) là đơn vị đo chiều dài; gam, tấn, miligam là đơn vị đo khối lượng."
+      },
+      {
+        id: "D1_Q2", type: "mcq", subject: "Vật lí", topic: "Lực – Trọng lượng", level: "Nhận biết",
+        text: "Đơn vị đo lực trong hệ đo lường chính thức là gì?",
+        options: ["Niutơn (N)", "Kilôgam (kg)", "Mét (m)", "Giây (s)"],
+        answer: "Niutơn (N)",
+        explain: "Đơn vị của lực là niutơn, kí hiệu là N."
+      },
+      {
+        id: "D1_Q3", type: "mcq", subject: "Vật lí", topic: "Lực tiếp xúc & không tiếp xúc", level: "Thông hiểu",
+        text: "Quả bóng rơi xuống đất do tác dụng của lực nào?",
+        options: ["Lực hút của Trái Đất (lực không tiếp xúc)", "Lực đẩy của tay (lực tiếp xúc)", "Lực kéo của sợi dây (lực tiếp xúc)", "Lực đẩy của không khí (lực tiếp xúc)"],
+        answer: "Lực hút của Trái Đất (lực không tiếp xúc)",
+        explain: "Trái Đất hút mọi vật về phía nó mà không cần chạm trực tiếp."
+      },
+      {
+        id: "D1_Q4", type: "mcq", subject: "Hóa học", topic: "Các thể của chất & sự chuyển thể", level: "Thông hiểu",
+        text: "Sương đọng trên lá cây vào sáng sớm là hiện tượng gì?",
+        options: ["Ngưng tụ", "Bay hơi", "Nóng chảy", "Đông đặc"],
+        answer: "Ngưng tụ",
+        explain: "Hơi nước trong không khí gặp lạnh chuyển thành giọt nước lỏng gọi là sự ngưng tụ."
+      },
+      {
+        id: "D1_Q5", type: "mcq", subject: "Hóa học", topic: "Oxygen & Không khí", level: "Nhận biết",
+        text: "Khí nào chiếm tỉ lệ thể tích lớn thứ hai (sau nitrogen) trong không khí?",
+        options: ["Oxygen", "Carbon dioxide", "Hơi nước", "Hydrogen"],
+        answer: "Oxygen",
+        explain: "Không khí gồm khoảng 78% nitrogen, khoảng 21% oxygen và khoảng 1% các khí khác."
+      },
+      {
+        id: "D1_Q6", type: "mcq", subject: "Hóa học", topic: "An toàn phòng thực hành", level: "Vận dụng",
+        text: "Khi chảo dầu ăn bốc cháy, cách xử lí an toàn nhất là gì?",
+        options: ["Tắt bếp và đậy nắp chảo để cách li oxygen", "Đổ thật nhiều nước vào chảo", "Quạt mạnh vào đám cháy", "Thêm dầu vào chảo"],
+        answer: "Tắt bếp và đậy nắp chảo để cách li oxygen",
+        explain: "Đậy nắp ngăn oxygen tiếp xúc với chất cháy; không dội nước vào đám cháy dầu mỡ."
+      },
+      {
+        id: "D1_Q7", type: "mcq", subject: "Sinh học", topic: "Tế bào", level: "Thông hiểu",
+        text: "Điểm giống nhau giữa tế bào thực vật và tế bào động vật là gì?",
+        options: ["Đều có màng tế bào, chất tế bào và nhân", "Đều có thành tế bào", "Đều có lục lạp", "Đều có không bào lớn"],
+        answer: "Đều có màng tế bào, chất tế bào và nhân",
+        explain: "Cả hai loại tế bào nhân thực này đều có màng tế bào, chất tế bào và nhân."
+      },
+      {
+        id: "D1_Q8", type: "mcq", subject: "Sinh học", topic: "Phân loại sinh vật", level: "Nhận biết",
+        text: "Thứ tự bậc phân loại từ lớn đến nhỏ đúng là dãy nào?",
+        options: ["Giới – Ngành – Lớp – Bộ – Họ – Chi – Loài", "Loài – Chi – Họ – Bộ – Lớp – Ngành – Giới", "Giới – Lớp – Ngành – Bộ – Họ – Chi – Loài", "Giới – Ngành – Bộ – Lớp – Chi – Họ – Loài"],
+        answer: "Giới – Ngành – Lớp – Bộ – Họ – Chi – Loài",
+        explain: "Giới là bậc phân loại lớn nhất và loài là bậc phân loại nhỏ nhất."
+      },
+      {
+        id: "D1_Q9", type: "mcq", subject: "Sinh học", topic: "Vi khuẩn & Nấm", level: "Vận dụng",
+        text: "Vì sao cơm nguội để lâu ở nơi ẩm dễ bị mốc?",
+        options: ["Nấm mốc phát triển mạnh ở nơi ẩm, giàu chất hữu cơ", "Cơm bị thiếu oxygen", "Cơm bị ánh sáng chiếu vào", "Cơm bị lạnh quá"],
+        answer: "Nấm mốc phát triển mạnh ở nơi ẩm, giàu chất hữu cơ",
+        explain: "Độ ẩm cao và nguồn chất hữu cơ trong cơm tạo điều kiện cho nấm mốc phát triển."
+      },
+      {
+        id: "D1_Q10", type: "mcq", subject: "Sinh học", topic: "Virus", level: "Thông hiểu",
+        text: "Virus chỉ có thể nhân lên khi nào?",
+        options: ["Sống kí sinh trong tế bào vật chủ", "Sống tự do trong nước", "Sống trong đất ẩm", "Ở ngoài môi trường"],
+        answer: "Sống kí sinh trong tế bào vật chủ",
+        explain: "Virus chưa có cấu tạo tế bào hoàn chỉnh nên phải kí sinh nội bào mới nhân lên được."
+      },
+      {
+        id: "D1_Q11", type: "tf", subject: "Vật lí & Hóa học", topic: "Đo lường & Sự chuyển thể", level: "Thông hiểu",
+        text: "Nhận định sau đây về phép đo và sự chuyển thể của chất là Đúng hay Sai?",
+        statements: [
+          { text: "1 tấn bằng 1 000 kg.", correct: true },
+          { text: "Cân có ĐCNN 100 g thì kết quả đo ghi đúng là 2,345 kg.", correct: false },
+          { text: "Nước lỏng trong ngăn đá tủ lạnh thành nước đá là sự đông đặc.", correct: true },
+          { text: "Biển báo tia sét trong tam giác cảnh báo chất dễ cháy.", correct: false }
+        ],
+        explain: "1 tấn = 1 000 kg; cân ĐCNN 100 g (0,1 kg) ghi đến 0,1 kg (vd: 2,3 kg); nước đông thành đá là đông đặc; tia sét cảnh báo nguy hiểm về điện."
+      },
+      {
+        id: "D1_Q12", type: "tf", subject: "Sinh học", topic: "Tế bào & Phân loại sinh vật", level: "Vận dụng",
+        text: "Xét các nhận định sau về tế bào và thế giới sống:",
+        statements: [
+          { text: "Tế bào vi khuẩn có vùng nhân, chưa có màng nhân bao bọc.", correct: true },
+          { text: "Nấm men là nấm đa bào có mũ nấm lớn.", correct: false },
+          { text: "Ở mỗi bước của khóa lưỡng phân, sinh vật được chia thành 2 nhóm.", correct: true },
+          { text: "Tên khoa học của sinh vật thường dùng tiếng La-tinh.", correct: true }
+        ],
+        explain: "Vi khuẩn là sinh vật nhân sơ (chưa có màng nhân); nấm men là nấm đơn bào; khóa lưỡng phân chia thành 2 nhánh/nhóm mỗi bước; tên khoa học dùng tiếng La-tinh."
+      },
+      {
+        id: "D1_Q13", type: "short", subject: "Vật lí", topic: "Đổi đơn vị thời gian", level: "Vận dụng",
+        text: "Một bạn bơi hết 1 phút 5 giây. Thời gian đó bằng bao nhiêu giây? (Chỉ ghi số)",
+        answers: ["65", "65 giây"],
+        explain: "1 phút 5 giây = 60 + 5 = 65 giây."
+      },
+      {
+        id: "D1_Q14", type: "short", subject: "Vật lí", topic: "Khối lượng & Trọng lượng", level: "Vận dụng",
+        text: "Một vật có trọng lượng 60 N. Khối lượng của vật xấp xỉ bao nhiêu kg? (Chỉ ghi số)",
+        answers: ["6", "6 kg", "6kg"],
+        explain: "P ≈ 10 × m nên m ≈ P : 10 = 60 : 10 = 6 kg."
+      },
+      {
+        id: "D1_Q15", type: "short", subject: "Sinh học", topic: "Phân loại sinh vật", level: "Nhận biết",
+        text: "Bậc phân loại lớn nhất trong thang phân loại sinh vật là bậc nào? (Ghi tên bậc phân loại)",
+        answers: ["giới", "bậc giới"],
+        explain: "Giới là bậc phân loại lớn nhất."
+      }
+    ]
+  },
+  {
+    id: "DE_02",
+    title: "Đề Ôn Tập & Kiểm Tra 02 – Lực, Đo Lường, Chất, Không Khí & An Toàn",
+    durationMinutes: 45,
+    auditNote: "Đề 02 tập trung sâu vào mảng Vật lí (phép đo, lực, trọng lượng) và Hóa học (các thể của chất, không khí, an toàn phòng thí nghiệm), giữ nguyên tinh thần bám sát câu ôn tập và rút gọn câu dài.",
+    questions: [
+      {
+        id: "D2_Q1", type: "mcq", subject: "Vật lí", topic: "Đo khối lượng", level: "Nhận biết",
+        text: "Dụng cụ nào dùng để đo khối lượng của một túi gạo?",
+        options: ["Cân", "Bình chia độ", "Nhiệt kế", "Thước cuộn"],
+        answer: "Cân",
+        explain: "Cân dùng để đo khối lượng của vật."
+      },
+      {
+        id: "D2_Q2", type: "mcq", subject: "Vật lí", topic: "Lực đẩy & lực kéo", level: "Nhận biết",
+        text: "Trường hợp nào sau đây là lực đẩy?",
+        options: ["Chân đẩy xe trượt scooter về phía trước", "Tay kéo cánh cửa mở ra", "Dây kéo chiếc xe", "Nam châm hút đinh sắt"],
+        answer: "Chân đẩy xe trượt scooter về phía trước",
+        explain: "Chân tác dụng lực đẩy làm xe trượt đi."
+      },
+      {
+        id: "D2_Q3", type: "mcq", subject: "Vật lí", topic: "Đọc số đo trên cân", level: "Thông hiểu",
+        text: "Khi dùng cân đồng hồ, cách đọc kết quả đúng là gì?",
+        options: ["Nhìn vuông góc mặt số và đọc theo vạch gần nhất", "Nhìn xiên từ bên trái", "Đọc vạch bất kì gần kim", "Lấy tay giữ vật khi đọc"],
+        answer: "Nhìn vuông góc mặt số và đọc theo vạch gần nhất",
+        explain: "Đặt mắt nhìn vuông góc mặt số giúp tránh sai lệch thị sai."
+      },
+      {
+        id: "D2_Q4", type: "mcq", subject: "Vật lí", topic: "Giới hạn đo của cân", level: "Thông hiểu",
+        text: "Cân đồng hồ có GHĐ 5 kg cân được vật nào sau đây?",
+        options: ["Túi cam nặng 3 kg", "Bao xi măng nặng 50 kg", "Học sinh nặng 40 kg", "Xe đạp nặng 15 kg"],
+        answer: "Túi cam nặng 3 kg",
+        explain: "Khối lượng vật phải nhỏ hơn hoặc bằng GHĐ 5 kg."
+      },
+      {
+        id: "D2_Q5", type: "mcq", subject: "Hóa học", topic: "Lĩnh vực KHTN", level: "Nhận biết",
+        text: "Lĩnh vực nghiên cứu về chất và sự biến đổi của chất thuộc môn nào?",
+        options: ["Hóa học", "Vật lí", "Sinh học", "Khoa học Trái Đất"],
+        answer: "Hóa học",
+        explain: "Hóa học nghiên cứu chất, tính chất và sự biến đổi của chất."
+      },
+      {
+        id: "D2_Q6", type: "mcq", subject: "Hóa học", topic: "Sự chuyển thể", level: "Thông hiểu",
+        text: "Quá trình nào sau đây là sự bay hơi?",
+        options: ["Nước hồ biến thành hơi nước vào không khí", "Nước đá tan thành nước", "Hơi nước thành giọt nước", "Nước lỏng đông thành đá"],
+        answer: "Nước hồ biến thành hơi nước vào không khí",
+        explain: "Chất lỏng chuyển sang thể khí gọi là sự bay hơi."
+      },
+      {
+        id: "D2_Q7", type: "mcq", subject: "Hóa học", topic: "Thành phần không khí", level: "Nhận biết",
+        text: "Nitrogen chiếm khoảng bao nhiêu phần trăm thể tích không khí?",
+        options: ["Khoảng 78%", "Khoảng 21%", "Khoảng 50%", "Khoảng 1%"],
+        answer: "Khoảng 78%",
+        explain: "Nitrogen chiếm tỉ lệ lớn nhất trong không khí, khoảng 78%."
+      },
+      {
+        id: "D2_Q8", type: "mcq", subject: "Hóa học", topic: "Vai trò của oxygen", level: "Thông hiểu",
+        text: "Thổi vào bếp than hồng làm than cháy mạnh hơn vì sao?",
+        options: ["Cung cấp thêm oxygen cho sự cháy", "Làm giảm lượng oxygen", "Làm lạnh than", "Tạo thêm khí carbon dioxide"],
+        answer: "Cung cấp thêm oxygen cho sự cháy",
+        explain: "Oxygen duy trì sự cháy; thêm oxygen giúp than cháy mạnh hơn."
+      },
+      {
+        id: "D2_Q9", type: "mcq", subject: "Hóa học", topic: "An toàn phòng thực hành", level: "Vận dụng",
+        text: "Khi hóa chất bắn vào mắt, cần xử lí thế nào cho đúng?",
+        options: ["Rửa ngay dưới vòi nước sạch và báo giáo viên", "Dụi mắt thật mạnh", "Lau bằng khăn bẩn", "Chờ xem có sao không"],
+        answer: "Rửa ngay dưới vòi nước sạch và báo giáo viên",
+        explain: "Rửa nước sạch liên tục và báo thầy cô ngay để đảm bảo an toàn."
+      },
+      {
+        id: "D2_Q10", type: "mcq", subject: "Hóa học", topic: "Biển cảnh báo nguy hiểm", level: "Nhận biết",
+        text: "Biển cảnh báo hình ngọn lửa cho biết nguy cơ gì?",
+        options: ["Chất dễ cháy", "Chất độc", "Chất ăn mòn", "Nguy hiểm về điện"],
+        answer: "Chất dễ cháy",
+        explain: "Biểu tượng ngọn lửa cảnh báo chất dễ cháy."
+      },
+      {
+        id: "D2_Q11", type: "tf", subject: "Vật lí", topic: "Lực & Trọng lượng", level: "Vận dụng",
+        text: "Các nhận định sau về lực và trọng lượng đúng hay sai?",
+        statements: [
+          { text: "Lực kế lò xo gồm lò xo, kim chỉ thị và bảng chia độ.", correct: true },
+          { text: "Lực hút của nam châm lên đinh sắt khi chưa chạm là lực tiếp xúc.", correct: false },
+          { text: "Vật có khối lượng 2 kg có trọng lượng xấp xỉ 20 N.", correct: true },
+          { text: "Lực của tay ép lên lò xo là lực tiếp xúc.", correct: true }
+        ],
+        explain: "Lực kế lò xo có lò xo, kim chỉ thị, bảng chia độ; nam châm hút từ xa là lực không tiếp xúc; P ≈ 10 × 2 = 20 N; tay ép lò xo là lực tiếp xúc."
+      },
+      {
+        id: "D2_Q12", type: "tf", subject: "Hóa học", topic: "Không khí & An toàn thực hành", level: "Thông hiểu",
+        text: "Đánh giá tính đúng/sai của các phát biểu sau:",
+        statements: [
+          { text: "Không khí là hỗn hợp nhiều chất khí và hơi nước.", correct: true },
+          { text: "Cây xanh dùng khí oxygen trong quang hợp.", correct: false },
+          { text: "Phủ chăn ướt lên đám cháy nhỏ giúp ngăn oxygen tiếp xúc với vật cháy.", correct: true },
+          { text: "Đun ống nghiệm nên hướng miệng ống về phía không có người.", correct: true }
+        ],
+        explain: "Không khí là hỗn hợp; quang hợp dùng khí carbon dioxide; chăn ướt cách li oxygen; hướng miệng ống nghiệm tránh người để an toàn."
+      },
+      {
+        id: "D2_Q13", type: "short", subject: "Vật lí", topic: "Đổi đơn vị thời gian", level: "Vận dụng",
+        text: "Một bộ phim dài 1,5 giờ. Thời gian đó bằng bao nhiêu phút? (Chỉ ghi số)",
+        answers: ["90", "90 phút"],
+        explain: "1,5 giờ = 1,5 × 60 = 90 phút."
+      },
+      {
+        id: "D2_Q14", type: "short", subject: "Vật lí", topic: "Tính trọng lượng", level: "Vận dụng",
+        text: "Học sinh nặng 45 kg có trọng lượng xấp xỉ bao nhiêu N? (Chỉ ghi số)",
+        answers: ["450", "450 N", "450n"],
+        explain: "P ≈ 10 × 45 = 450 N."
+      },
+      {
+        id: "D2_Q15", type: "short", subject: "Hóa học", topic: "Thành phần không khí", level: "Nhận biết",
+        text: "Các khí khác trong không khí (CO2, khí hiếm, hơi nước...) chiếm khoảng bao nhiêu %? (Chỉ ghi số)",
+        answers: ["1", "1%", "khoảng 1%"],
+        explain: "Các khí khác chiếm khoảng 1% thể tích không khí."
+      }
+    ]
+  },
+  {
+    id: "DE_03",
+    title: "Đề Ôn Tập & Kiểm Tra 03 – Kính Hiển Vi, Tế Bào, Phân Loại & Vi Sinh Vật",
+    durationMinutes: 45,
+    auditNote: "Đề 03 tập trung mảng Sinh học (kính hiển vi, tế bào, cơ thể, phân loại sinh vật, vi khuẩn, virus, nguyên sinh vật, nấm), rút gọn các câu hỏi tình huống dài để học sinh tập trung vào kiến thức trọng tâm.",
+    questions: [
+      {
+        id: "D3_Q1", type: "mcq", subject: "Sinh học", topic: "Kính hiển vi quang học", level: "Nhận biết",
+        text: "Bộ phận của kính hiển vi nơi mắt nhìn vào để quan sát là gì?",
+        options: ["Thị kính", "Vật kính", "Gương phản chiếu", "Chân kính"],
+        answer: "Thị kính",
+        explain: "Mắt quan sát qua thị kính của kính hiển vi."
+      },
+      {
+        id: "D3_Q2", type: "mcq", subject: "Sinh học", topic: "Kính hiển vi quang học", level: "Nhận biết",
+        text: "Bộ phận gắn gần mẫu vật nhất, phóng đại ảnh mẫu vật là gì?",
+        options: ["Vật kính", "Thị kính", "Gương phản chiếu", "Ốc điều chỉnh"],
+        answer: "Vật kính",
+        explain: "Vật kính nằm ngay phía trên mẫu vật trên bàn kính."
+      },
+      {
+        id: "D3_Q3", type: "mcq", subject: "Sinh học", topic: "Tế bào thực vật & động vật", level: "Thông hiểu",
+        text: "Tế bào cơ ở người khác tế bào thịt lá ở chỗ không có gì?",
+        options: ["Thành tế bào và lục lạp", "Màng tế bào và nhân", "Chất tế bào và nhân", "Màng tế bào và chất tế bào"],
+        answer: "Thành tế bào và lục lạp",
+        explain: "Tế bào thực vật có thêm thành tế bào và lục lạp mà tế bào động vật không có."
+      },
+      {
+        id: "D3_Q4", type: "mcq", subject: "Sinh học", topic: "Tế bào nhân sơ & nhân thực", level: "Vận dụng",
+        text: "Sinh vật nào sau đây có tế bào nhân sơ?",
+        options: ["Vi khuẩn lactic", "Nấm men", "Trùng giày", "Con ruồi"],
+        answer: "Vi khuẩn lactic",
+        explain: "Vi khuẩn là sinh vật nhân sơ; nấm men, trùng giày, ruồi là sinh vật nhân thực."
+      },
+      {
+        id: "D3_Q5", type: "mcq", subject: "Sinh học", topic: "Cơ thể sinh vật", level: "Nhận biết",
+        text: "Tim và mạch máu thuộc hệ cơ quan nào ở người?",
+        options: ["Hệ tuần hoàn", "Hệ tiêu hóa", "Hệ hô hấp", "Hệ thần kinh"],
+        answer: "Hệ tuần hoàn",
+        explain: "Tim và hệ mạch tạo nên hệ tuần hoàn."
+      },
+      {
+        id: "D3_Q6", type: "mcq", subject: "Sinh học", topic: "5 giới sinh vật", level: "Nhận biết",
+        text: "Nấm men thuộc giới sinh vật nào?",
+        options: ["Giới Nấm", "Giới Khởi sinh", "Giới Nguyên sinh", "Giới Thực vật"],
+        answer: "Giới Nấm",
+        explain: "Nấm men thuộc giới Nấm."
+      },
+      {
+        id: "D3_Q7", type: "mcq", subject: "Sinh học", topic: "Khóa lưỡng phân", level: "Thông hiểu",
+        text: "Cặp đặc điểm nào phù hợp để phân chia động vật bằng khóa lưỡng phân?",
+        options: ["Có xương sống – Không có xương sống", "Dễ thương – Đáng sợ", "Có lông – Có xương sống", "Sống ở nhiều nơi – Ít nơi hơn"],
+        answer: "Có xương sống – Không có xương sống",
+        explain: "Hai đặc điểm đối lập rõ ràng giúp tách nhóm chính xác trong khóa lưỡng phân."
+      },
+      {
+        id: "D3_Q8", type: "mcq", subject: "Sinh học", topic: "Tên khoa học", level: "Nhận biết",
+        text: "Mục đích của việc đặt tên khoa học cho sinh vật là gì?",
+        options: ["Thống nhất tên gọi trên toàn thế giới", "Giúp sinh vật mau lớn", "Thay thế hoàn toàn tên địa phương", "Phân biệt cây trồng và vật nuôi"],
+        answer: "Thống nhất tên gọi trên toàn thế giới",
+        explain: "Tên khoa học giúp các nhà khoa học trên thế giới trao đổi thống nhất."
+      },
+      {
+        id: "D3_Q9", type: "mcq", subject: "Sinh học", topic: "Vi khuẩn có ích", level: "Vận dụng",
+        text: "Sữa chua có vị chua là do đâu?",
+        options: ["Vi khuẩn lactic chuyển đường thành acid lactic", "Pha thêm giấm", "Nhiễm nấm mốc", "Vi khuẩn gây bệnh làm hỏng sữa"],
+        answer: "Vi khuẩn lactic chuyển đường thành acid lactic",
+        explain: "Quá trình lên men lactic tạo acid lactic làm sữa chua có vị chua đặc trưng."
+      },
+      {
+        id: "D3_Q10", type: "mcq", subject: "Sinh học", topic: "Nguyên sinh vật & Nấm", level: "Vận dụng",
+        text: "Biện pháp nào sau đây KHÔNG giúp phòng bệnh sốt rét?",
+        options: ["Uống nước chưa đun sôi", "Ngủ màn", "Phát quang bụi rậm", "Dọn nước đọng"],
+        answer: "Uống nước chưa đun sôi",
+        explain: "Sốt rét lây truyền qua muỗi; ngủ màn và diệt bọ gậy/muỗi giúp phòng bệnh."
+      },
+      {
+        id: "D3_Q11", type: "tf", subject: "Sinh học", topic: "Vi khuẩn & Virus", level: "Thông hiểu",
+        text: "Các nhận định sau về vi khuẩn và virus đúng hay sai?",
+        statements: [
+          { text: "Vi khuẩn có các dạng phổ biến như hình cầu, hình que, hình xoắn, dấu phẩy.", correct: true },
+          { text: "Virus lớn hơn vi khuẩn và nhìn thấy bằng kính lúp.", correct: false },
+          { text: "Cấu tạo virus gồm lõi vật chất di truyền và vỏ protein.", correct: true },
+          { text: "Khi muối dưa, nén chặt và ngập nước muối tạo môi trường ít oxygen cho lên men lactic.", correct: true }
+        ],
+        explain: "Vi khuẩn có nhiều hình dạng; virus rất nhỏ, chỉ thấy qua kính hiển vi điện tử; cấu tạo gồm vật chất di truyền và vỏ protein; lên men lactic ưa môi trường kị khí/ít oxygen."
+      },
+      {
+        id: "D3_Q12", type: "tf", subject: "Sinh học", topic: "Nấm & Nguyên sinh vật", level: "Vận dụng",
+        text: "Xét các nhận định sau về nấm và phòng bệnh:",
+        statements: [
+          { text: "Nấm rơm, nấm mộc nhĩ, nấm linh chi đều là nấm đa bào.", correct: true },
+          { text: "Nấm mộc nhĩ mọc trên gỗ mục sống nhờ quang hợp.", correct: false },
+          { text: "Ăn chín, uống sôi giúp phòng bệnh kiết lị do amip.", correct: true },
+          { text: "Nên để bánh mì ở nơi khô ráo, thoáng mát và dùng sớm để tránh mốc.", correct: true }
+        ],
+        explain: "Nấm mộc nhĩ sống dị dưỡng (hoại sinh trên gỗ mục), không quang hợp."
+      },
+      {
+        id: "D3_Q13", type: "short", subject: "Sinh học", topic: "Hệ cơ quan", level: "Nhận biết",
+        text: "Mũi, khí quản, phế quản và phổi cùng thuộc hệ cơ quan nào? (Ghi tên hệ cơ quan)",
+        answers: ["hệ hô hấp", "hô hấp"],
+        explain: "Các cơ quan trao đổi khí thuộc hệ hô hấp."
+      },
+      {
+        id: "D3_Q14", type: "short", subject: "Sinh học", topic: "Phân loại sinh vật", level: "Nhận biết",
+        text: "Bậc phân loại đứng ngay sau bậc 'Ngành' là bậc nào? (Ghi tên bậc phân loại)",
+        answers: ["lớp", "bậc lớp"],
+        explain: "Thứ tự từ lớn đến nhỏ: Giới – Ngành – Lớp – Bộ – Họ – Chi – Loài."
+      },
+      {
+        id: "D3_Q15", type: "short", type_label: "Trả lời ngắn", subject: "Sinh học", topic: "Vi khuẩn", level: "Nhận biết",
+        text: "Bộ phận nào giúp một số vi khuẩn di chuyển được? (Ghi 1–2 từ)",
+        answers: ["roi", "tiên mao", "lông roi"],
+        explain: "Một số vi khuẩn có roi giúp di chuyển."
+      }
+    ]
+  }
+];
+
+const STORAGE_KEYS = {
+  EXAMS: "khtn6_2026_exams_v1",
+  RESULTS: "khtn6_2026_results_v1",
+  PASS: "khtn6_2026_admin_pass_v1",
+  WEBHOOK: "khtn6_2026_sheets_webhook_v1"
+};
+
+function loadExams() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.EXAMS);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_EXAMS));
+}
+
+function saveExams(exams) {
+  localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(exams));
+}
+
+function loadResults() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.RESULTS);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveResults(results) {
+  localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(results));
+}
+
+function getAdminPass() {
+  return localStorage.getItem(STORAGE_KEYS.PASS) || "gv1234";
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let examsData = loadExams();
+let resultsData = loadResults();
+let isAdminAuthenticated = false;
+let pendingAdminTab = "stats";
+
+// Active Exam Session State
+let session = null;
+let timerInterval = null;
+
+// DOM references
+const viewLobby = document.getElementById("viewLobby");
+const viewExam = document.getElementById("viewExam");
+const viewResult = document.getElementById("viewResult");
+const viewAdmin = document.getElementById("viewAdmin");
+
+function showView(viewEl) {
+  [viewLobby, viewExam, viewResult, viewAdmin].forEach(el => el.classList.add("hidden"));
+  viewEl.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function populateExamDropdowns() {
+  const examSelect = document.getElementById("examSelect");
+  const adminExamSelect = document.getElementById("adminExamSelect");
+  const filterExam = document.getElementById("filterExam");
+
+  examSelect.innerHTML = "";
+  adminExamSelect.innerHTML = "";
+  filterExam.innerHTML = '<option value="ALL">Tất cả bài kiểm tra</option>';
+
+  examsData.forEach(ex => {
+    const opt1 = document.createElement("option");
+    opt1.value = ex.id;
+    opt1.textContent = `${ex.title} (${ex.durationMinutes} phút)`;
+    examSelect.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = ex.id;
+    opt2.textContent = ex.title;
+    adminExamSelect.appendChild(opt2);
+
+    const opt3 = document.createElement("option");
+    opt3.value = ex.id;
+    opt3.textContent = ex.title;
+    filterExam.appendChild(opt3);
+  });
+  renderExamSummary();
+}
+
+function renderExamSummary() {
+  const exId = document.getElementById("examSelect").value;
+  const ex = examsData.find(e => e.id === exId) || examsData[0];
+  if (!ex) return;
+  const mcqCount = ex.questions.filter(q => q.type === "mcq").length;
+  const tfCount = ex.questions.filter(q => q.type === "tf").length;
+  const shortCount = ex.questions.filter(q => q.type === "short").length;
+  document.getElementById("examSummaryBox").innerHTML =
+    `<b>${ex.title}</b> • Thời gian: <b>${ex.durationMinutes} phút</b> • Cấu trúc: <b>${mcqCount} câu nhiều lựa chọn</b>, <b>${tfCount} câu Đúng/Sai</b>, <b>${shortCount} câu trả lời ngắn</b> (Tổng: <b>${ex.questions.length} câu</b>).`;
+}
+
+document.getElementById("examSelect").addEventListener("change", renderExamSummary);
+
+document.getElementById("stuClass").addEventListener("change", (e) => {
+  const customInput = document.getElementById("stuClassCustom");
+  if (e.target.value === "Khác") {
+    customInput.classList.remove("hidden");
+  } else {
+    customInput.classList.add("hidden");
+    customInput.value = "";
+  }
+});
+
+// Start Exam
+document.getElementById("btnStartExam").addEventListener("click", () => {
+  const name = document.getElementById("stuName").value.trim();
+  let cls = document.getElementById("stuClass").value;
+  if (cls === "Khác") {
+    cls = document.getElementById("stuClassCustom").value.trim();
+  }
+  if (!name) {
+    alert("Vui lòng nhập Họ và tên học sinh trước khi bắt đầu.");
+    return;
+  }
+  if (!cls) {
+    alert("Vui lòng chọn hoặc nhập Lớp.");
+    return;
+  }
+
+  const exId = document.getElementById("examSelect").value;
+  const baseExam = examsData.find(e => e.id === exId) || examsData[0];
+  const isQuick = document.getElementById("quickTestMode").checked;
+  const seconds = isQuick ? 60 : (baseExam.durationMinutes || 45) * 60;
+
+  // Separate by type, shuffle within each part, and shuffle MCQ options
+  const mcqQs = shuffleArray(baseExam.questions.filter(q => q.type === "mcq")).map(q => ({
+    ...q,
+    shuffledOptions: shuffleArray(q.options)
+  }));
+  const tfQs = shuffleArray(baseExam.questions.filter(q => q.type === "tf")).map(q => ({
+    ...q,
+    statements: q.statements ? q.statements.slice() : []
+  }));
+  const shortQs = shuffleArray(baseExam.questions.filter(q => q.type === "short"));
+
+  session = {
+    studentName: name,
+    studentClass: cls,
+    examId: baseExam.id,
+    examTitle: baseExam.title,
+    remainingSec: seconds,
+    tabViolations: 0,
+    submitted: false,
+    mcqQs,
+    tfQs,
+    shortQs,
+    answers: { mcq: {}, tf: {}, short: {} }
+  };
+
+  renderExamRoom();
+  showView(viewExam);
+  startCountdown();
+});
+
+function renderExamRoom() {
+  document.getElementById("activeExamTitle").textContent = session.examTitle;
+  document.getElementById("activeStudentInfo").textContent =
+    `Học sinh: ${session.studentName} • Lớp: ${session.studentClass}`;
+  updateTabBadge();
+  updateTimerDisplay();
+
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  let globalIdx = 1;
+
+  // PART I: MCQ
+  if (session.mcqQs.length > 0) {
+    const banner = document.createElement("div");
+    banner.className = "section-banner";
+    banner.textContent = "PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (Chọn một đáp án đúng)";
+    container.appendChild(banner);
+
+    session.mcqQs.forEach(q => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      const optsHtml = q.shuffledOptions.map((opt, idx) => {
+        const letter = ["A", "B", "C", "D"][idx] || String(idx + 1);
+        const checked = session.answers.mcq[q.id] === opt ? "checked" : "";
+        return `<label class="opt-item">
+          <input type="radio" name="mcq_${q.id}" value="${escapeHtml(opt)}" ${checked}>
+          <span><b>${letter}.</b> ${escapeHtml(opt)}</span>
+        </label>`;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="q-num">Câu ${globalIdx++}.</span>
+          <div class="flex-row">
+            <span class="badge badge-green">${escapeHtml(q.subject)}</span>
+            <span class="badge badge-amber">${escapeHtml(q.level)}</span>
+          </div>
+        </div>
+        <div class="q-text">${escapeHtml(q.text)}</div>
+        <div class="opt-list">${optsHtml}</div>
+      `;
+      card.querySelectorAll(`input[name="mcq_${q.id}"]`).forEach(radio => {
+        radio.addEventListener("change", (ev) => {
+          session.answers.mcq[q.id] = ev.target.value;
+        });
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // PART II: TRUE / FALSE
+  if (session.tfQs.length > 0) {
+    const banner = document.createElement("div");
+    banner.className = "section-banner";
+    banner.textContent = "PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (Chọn Đúng hoặc Sai cho từng ý a, b, c, d)";
+    container.appendChild(banner);
+
+    session.tfQs.forEach(q => {
+      if (!session.answers.tf[q.id]) session.answers.tf[q.id] = {};
+      const card = document.createElement("div");
+      card.className = "q-card";
+      const rowsHtml = q.statements.map((st, sIdx) => {
+        const labelChar = ["a", "b", "c", "d"][sIdx] || (sIdx + 1);
+        const curVal = session.answers.tf[q.id][sIdx];
+        return `<tr>
+          <td><b>${labelChar})</b> ${escapeHtml(st.text)}</td>
+          <td class="center"><input type="radio" name="tf_${q.id}_${sIdx}" value="true" ${curVal === true ? "checked" : ""}></td>
+          <td class="center"><input type="radio" name="tf_${q.id}_${sIdx}" value="false" ${curVal === false ? "checked" : ""}></td>
+        </tr>`;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="q-num">Câu ${globalIdx++}.</span>
+          <div class="flex-row">
+            <span class="badge badge-green">${escapeHtml(q.subject)}</span>
+            <span class="badge badge-amber">${escapeHtml(q.level)}</span>
+          </div>
+        </div>
+        <div class="q-text">${escapeHtml(q.text)}</div>
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th>Nội dung nhận định</th>
+              <th class="center">Đúng</th>
+              <th class="center">Sai</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+      q.statements.forEach((_, sIdx) => {
+        card.querySelectorAll(`input[name="tf_${q.id}_${sIdx}"]`).forEach(radio => {
+          radio.addEventListener("change", (ev) => {
+            session.answers.tf[q.id][sIdx] = (ev.target.value === "true");
+          });
+        });
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // PART III: SHORT ANSWER
+  if (session.shortQs.length > 0) {
+    const banner = document.createElement("div");
+    banner.className = "section-banner";
+    banner.textContent = "PHẦN III. TRẢ LỜI NGẮN (Điền đáp án ngắn gọn vào ô trả lời)";
+    container.appendChild(banner);
+
+    session.shortQs.forEach(q => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      const val = session.answers.short[q.id] || "";
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="q-num">Câu ${globalIdx++}.</span>
+          <div class="flex-row">
+            <span class="badge badge-green">${escapeHtml(q.subject)}</span>
+            <span class="badge badge-amber">${escapeHtml(q.level)}</span>
+          </div>
+        </div>
+        <div class="q-text">${escapeHtml(q.text)}</div>
+        <div class="short-input-wrap">
+          <input type="text" id="short_${q.id}" value="${escapeHtml(val)}" placeholder="Nhập câu trả lời...">
+        </div>
+      `;
+      card.querySelector(`#short_${q.id}`).addEventListener("input", (ev) => {
+        session.answers.short[q.id] = ev.target.value;
+      });
+      container.appendChild(card);
+    });
+  }
+}
+
+function startCountdown() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!session || session.submitted) {
+      clearInterval(timerInterval);
+      return;
+    }
+    session.remainingSec -= 1;
+    updateTimerDisplay();
+    if (session.remainingSec <= 0) {
+      clearInterval(timerInterval);
+      submitExam("Tự nộp do hết giờ");
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const sec = Math.max(0, session.remainingSec);
+  const mins = Math.floor(sec / 60);
+  const rem = sec % 60;
+  const el = document.getElementById("timerDisplay");
+  el.textContent = `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  if (sec <= 120) el.classList.add("warning");
+  else el.classList.remove("warning");
+}
+
+function updateTabBadge() {
+  const badge = document.getElementById("tabViolationBadge");
+  badge.textContent = `Rời tab: ${session.tabViolations} / 3 lần`;
+}
+
+// Anti-cheating: detect tab switching
+let lastViolationTs = 0;
+function handleTabViolation() {
+  if (!session || session.submitted || viewExam.classList.contains("hidden")) return;
+  const now = Date.now();
+  if (now - lastViolationTs < 900) return;
+  lastViolationTs = now;
+
+  session.tabViolations += 1;
+  updateTabBadge();
+  if (session.tabViolations >= 3) {
+    alert("Bạn đã rời tab / chuyển cửa sổ đủ 3 lần. Hệ thống tự động thu bài!");
+    submitExam("Tự nộp do chuyển tab 3 lần");
+  } else {
+    alert(`Cảnh báo chống gian lận (${session.tabViolations}/3): Không chuyển tab hoặc rời màn hình làm bài. Chuyển tab đủ 3 lần hệ thống sẽ tự động thu bài!`);
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) handleTabViolation();
+});
+window.addEventListener("blur", () => {
+  handleTabViolation();
+});
+
+function normalizeShort(str) {
+  return (str || "")
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function submitExam(statusReason = "Nộp bài đúng hạn") {
+  if (!session || session.submitted) return;
+  session.submitted = true;
+  if (timerInterval) clearInterval(timerInterval);
+
+  const totalQuestions = session.mcqQs.length + session.tfQs.length + session.shortQs.length;
+  let earnedUnits = 0;
+  let correctMcq = 0, correctTf = 0, correctShort = 0;
+  const reviewItems = [];
+  let qCounter = 1;
+
+  // Grade MCQ (1 unit per question)
+  session.mcqQs.forEach(q => {
+    const stuAns = session.answers.mcq[q.id] || "";
+    const isOk = stuAns === q.answer;
+    if (isOk) {
+      earnedUnits += 1;
+      correctMcq += 1;
+    }
+    reviewItems.push({
+      num: qCounter++,
+      typeLabel: "Nhiều lựa chọn",
+      text: q.text,
+      isOk,
+      stuDisplay: stuAns || "(Chưa chọn)",
+      ansDisplay: q.answer,
+      explain: q.explain
+    });
+  });
+
+  // Grade TF (each statement = 0.25 unit, total 1 unit per TF question)
+  session.tfQs.forEach(q => {
+    const stuMap = session.answers.tf[q.id] || {};
+    let rightStmt = 0;
+    const detailLines = q.statements.map((st, idx) => {
+      const ch = ["a", "b", "c", "d"][idx] || (idx + 1);
+      const val = stuMap[idx];
+      const ok = val === st.correct;
+      if (ok) rightStmt += 1;
+      const stuStr = val === undefined ? "Chưa chọn" : (val ? "Đúng" : "Sai");
+      const ansStr = st.correct ? "Đúng" : "Sai";
+      return `${ch}) Bạn chọn: ${stuStr} | Đáp án: ${ansStr} (${ok ? "Đúng" : "Sai"})`;
+    });
+    const ratio = q.statements.length > 0 ? (rightStmt / q.statements.length) : 0;
+    earnedUnits += ratio;
+    if (rightStmt === q.statements.length) correctTf += 1;
+
+    reviewItems.push({
+      num: qCounter++,
+      typeLabel: "Đúng / Sai",
+      text: q.text,
+      isOk: rightStmt === q.statements.length,
+      stuDisplay: `Đúng ${rightStmt}/${q.statements.length} ý`,
+      ansDisplay: detailLines.join(" • "),
+      explain: q.explain
+    });
+  });
+
+  // Grade Short Answer (1 unit per question)
+  session.shortQs.forEach(q => {
+    const stuRaw = session.answers.short[q.id] || "";
+    const normStu = normalizeShort(stuRaw);
+    const accepted = (q.answers || []).map(a => normalizeShort(a));
+    const isOk = normStu.length > 0 && accepted.includes(normStu);
+    if (isOk) {
+      earnedUnits += 1;
+      correctShort += 1;
+    }
+    reviewItems.push({
+      num: qCounter++,
+      typeLabel: "Trả lời ngắn",
+      text: q.text,
+      isOk,
+      stuDisplay: stuRaw || "(Chưa trả lời)",
+      ansDisplay: (q.answers && q.answers[0]) || "",
+      explain: q.explain
+    });
+  });
+
+  const finalScore = totalQuestions > 0 ? Number(((earnedUnits / totalQuestions) * 10).toFixed(2)) : 0;
+  const submittedAt = new Date().toLocaleString("vi-VN");
+
+  const record = {
+    id: "RES_" + Date.now(),
+    studentName: session.studentName,
+    studentClass: session.studentClass,
+    examId: session.examId,
+    examTitle: session.examTitle,
+    score: finalScore,
+    status: statusReason,
+    tabViolations: session.tabViolations,
+    submittedAt
+  };
+
+  resultsData.unshift(record);
+  saveResults(resultsData);
+  sendToGoogleSheetsIfConfigured(record);
+
+  // Render Result View
+  document.getElementById("resMetaText").textContent =
+    `Học sinh: ${record.studentName} • Lớp: ${record.studentClass} • ${record.examTitle}`;
+  document.getElementById("resScoreText").textContent = `${finalScore.toFixed(2)} / 10`;
+
+  const statusBadge = document.getElementById("resStatusBadge");
+  statusBadge.className = "badge " + (statusReason.includes("Tự nộp") ? "badge-red" : "badge-green");
+  statusBadge.textContent = `${statusReason} • Rời tab: ${record.tabViolations} lần`;
+
+  document.getElementById("resBreakdownText").textContent =
+    `Đúng tuyệt đối: MCQ ${correctMcq}/${session.mcqQs.length} câu • Đúng/Sai ${correctTf}/${session.tfQs.length} câu • Trả lời ngắn ${correctShort}/${session.shortQs.length} câu.`;
+
+  const revContainer = document.getElementById("reviewContainer");
+  revContainer.innerHTML = `<div class="card"><div class="card-title">Chi tiết đáp án & Giải thích</div>` +
+    reviewItems.map(item => `
+      <div class="q-card">
+        <div class="q-header">
+          <span class="q-num">Câu ${item.num} (${item.typeLabel})</span>
+          <span class="badge ${item.isOk ? "badge-green" : "badge-red"}">${item.isOk ? "Chính xác" : "Cần xem lại"}</span>
+        </div>
+        <div class="q-text">${escapeHtml(item.text)}</div>
+        <div style="font-size:13.5px;"><b>Trả lời của bạn:</b> ${escapeHtml(item.stuDisplay)}</div>
+        <div style="font-size:13.5px;"><b>Đáp án chuẩn:</b> ${escapeHtml(item.ansDisplay)}</div>
+        <div class="explain-box ${item.isOk ? "explain-ok" : "explain-no"}">
+          <b>Giải thích:</b> ${escapeHtml(item.explain || "")}
+        </div>
+      </div>
+    `).join("") + `</div>`;
+
+  showView(viewResult);
+}
+
+document.getElementById("btnSubmitExam").addEventListener("click", () => {
+  if (confirm("Bạn có chắc chắn muốn nộp bài ngay bây giờ?")) {
+    submitExam("Nộp bài tự nguyện");
+  }
+});
+document.getElementById("btnSubmitExamBottom").addEventListener("click", () => {
+  if (confirm("Bạn có chắc chắn muốn nộp bài ngay bây giờ?")) {
+    submitExam("Nộp bài tự nguyện");
+  }
+});
+
+document.getElementById("btnBackToLobby").addEventListener("click", () => {
+  showView(viewLobby);
+});
+document.getElementById("btnGoHome").addEventListener("click", () => {
+  if (session && !session.submitted && !viewExam.classList.contains("hidden")) {
+    alert("Bạn đang trong giờ làm bài, vui lòng nộp bài trước khi rời phòng thi.");
+    return;
+  }
+  showView(viewLobby);
+});
+
+function sendToGoogleSheetsIfConfigured(record) {
+  const url = localStorage.getItem(STORAGE_KEYS.WEBHOOK);
+  if (!url) return;
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(record)
+  }).catch(() => {});
+}
+
+// Admin Authentication Modal
+const passModal = document.getElementById("passwordModal");
+document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+  if (session && !session.submitted && !viewExam.classList.contains("hidden")) {
+    alert("Bạn đang trong giờ làm bài.");
+    return;
+  }
+  if (isAdminAuthenticated) {
+    renderAdminAll();
+    showView(viewAdmin);
+    return;
+  }
+  document.getElementById("adminPassInput").value = "";
+  document.getElementById("passErrorText").classList.add("hidden");
+  passModal.classList.add("open");
+  setTimeout(() => document.getElementById("adminPassInput").focus(), 50);
+});
+
+document.getElementById("btnCancelPass").addEventListener("click", () => {
+  passModal.classList.remove("open");
+});
+
+function verifyAdminPassword() {
+  const inputVal = document.getElementById("adminPassInput").value;
+  if (inputVal === getAdminPass()) {
+    isAdminAuthenticated = true;
+    passModal.classList.remove("open");
+    renderAdminAll();
+    showView(viewAdmin);
+  } else {
+    document.getElementById("passErrorText").classList.remove("hidden");
+  }
+}
+
+document.getElementById("btnConfirmPass").addEventListener("click", verifyAdminPassword);
+document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") verifyAdminPassword();
+});
+
+document.getElementById("btnLockAdmin").addEventListener("click", () => {
+  isAdminAuthenticated = false;
+  showView(viewLobby);
+});
+
+// Admin Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    pendingAdminTab = btn.dataset.admintab;
+    ["stats", "exams", "audit", "settings"].forEach(tab => {
+      document.getElementById("adminTab-" + tab).classList.toggle("hidden", tab !== pendingAdminTab);
+    });
+  });
+});
+
+function renderAdminAll() {
+  populateExamDropdowns();
+  renderStatsTab();
+  renderAdminExamQuestions();
+  renderAuditBoard();
+  document.getElementById("sheetsWebhookUrl").value = localStorage.getItem(STORAGE_KEYS.WEBHOOK) || "";
+}
+
+function getFilteredResults() {
+  const fExam = document.getElementById("filterExam").value;
+  const fClass = document.getElementById("filterClass").value;
+  return resultsData.filter(r => {
+    const matchExam = (fExam === "ALL" || r.examId === fExam);
+    const matchClass = (fClass === "ALL" || r.studentClass === fClass);
+    return matchExam && matchClass;
+  });
+}
+
+function renderStatsTab() {
+  // Populate class filter
+  const classSel = document.getElementById("filterClass");
+  const curClass = classSel.value || "ALL";
+  const classes = Array.from(new Set(resultsData.map(r => r.studentClass).filter(Boolean))).sort();
+  classSel.innerHTML = '<option value="ALL">Tất cả các lớp</option>' +
+    classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  classSel.value = classes.includes(curClass) ? curClass : "ALL";
+
+  const rows = getFilteredResults();
+
+  // Score distribution chart: <5, 5-6.4, 6.5-7.9, 8.0-8.9, 9.0-10
+  const buckets = [
+    { label: "Dưới 5.0", count: 0 },
+    { label: "5.0 – 6.4", count: 0 },
+    { label: "6.5 – 7.9", count: 0 },
+    { label: "8.0 – 8.9", count: 0 },
+    { label: "9.0 – 10", count: 0 }
+  ];
+  rows.forEach(r => {
+    const s = Number(r.score) || 0;
+    if (s < 5) buckets[0].count++;
+    else if (s < 6.5) buckets[1].count++;
+    else if (s < 8) buckets[2].count++;
+    else if (s < 9) buckets[3].count++;
+    else buckets[4].count++;
+  });
+  const maxC = Math.max(1, ...buckets.map(b => b.count));
+  document.getElementById("scoreChart").innerHTML = buckets.map(b => {
+    const pct = Math.round((b.count / maxC) * 100);
+    return `<div class="bar-col">
+      <div class="bar-val">${b.count}</div>
+      <div class="bar-fill" style="height:${pct}%"></div>
+      <div class="bar-label">${b.label}</div>
+    </div>`;
+  }).join("");
+
+  const tbody = document.querySelector("#resultsTable tbody");
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;" class="muted">Chưa có bài làm nào phù hợp bộ lọc.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><b>${escapeHtml(r.studentName)}</b></td>
+      <td>${escapeHtml(r.studentClass)}</td>
+      <td>${escapeHtml(r.examTitle)}</td>
+      <td><b>${Number(r.score).toFixed(2)}</b></td>
+      <td><span class="badge ${r.status.includes("Tự nộp") ? "badge-red" : "badge-green"}">${escapeHtml(r.status)}</span></td>
+      <td>${r.tabViolations}</td>
+      <td>${escapeHtml(r.submittedAt)}</td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("filterExam").addEventListener("change", renderStatsTab);
+document.getElementById("filterClass").addEventListener("change", renderStatsTab);
+
+// Export Excel (.xlsx)
+document.getElementById("btnExportExcel").addEventListener("click", () => {
+  const rows = getFilteredResults();
+  if (rows.length === 0) {
+    alert("Không có dữ liệu điểm để xuất Excel.");
+    return;
+  }
+  const sheetData = rows.map((r, idx) => ({
+    "STT": idx + 1,
+    "Họ và tên": r.studentName,
+    "Lớp": r.studentClass,
+    "Bài kiểm tra": r.examTitle,
+    "Điểm": Number(r.score).toFixed(2),
+    "Trạng thái nộp": r.status,
+    "Số lần rời tab": r.tabViolations,
+    "Thời gian nộp": r.submittedAt
+  }));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(sheetData);
+  XLSX.utils.book_append_sheet(wb, ws, "Bang_Diem_KHTN6");
+  XLSX.writeFile(wb, "Tong_Hop_Diem_KHTN6_THCS_Dak_Doa.xlsx");
+});
+
+// Admin Exam Questions & Excel Template/Import
+document.getElementById("adminExamSelect").addEventListener("change", renderAdminExamQuestions);
+
+function renderAdminExamQuestions() {
+  const exId = document.getElementById("adminExamSelect").value;
+  const ex = examsData.find(e => e.id === exId) || examsData[0];
+  const listEl = document.getElementById("adminQuestionList");
+  if (!ex) return;
+
+  listEl.innerHTML = ex.questions.map((q, idx) => {
+    const typeName = q.type === "mcq" ? "Nhiều lựa chọn" : (q.type === "tf" ? "Đúng/Sai" : "Trả lời ngắn");
+    let extraInfo = "";
+    if (q.type === "mcq") {
+      extraInfo = `<div class="muted">Đáp án: <b>${escapeHtml(q.answer)}</b> • Phương án: ${q.options.map(escapeHtml).join(" | ")}</div>`;
+    } else if (q.type === "tf") {
+      extraInfo = `<div class="muted">${q.statements.map((s, i) => `${["a","b","c","d"][i]}) ${escapeHtml(s.text)} [${s.correct ? "Đúng" : "Sai"}]`).join(" ; ")}</div>`;
+    } else {
+      extraInfo = `<div class="muted">Đáp án chấp nhận: <b>${(q.answers || []).map(escapeHtml).join(" / ")}</b></div>`;
+    }
+    return `<div class="q-card" style="padding:14px;">
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1} (${typeName})</span>
+        <div class="flex-row">
+          <span class="badge badge-green">${escapeHtml(q.subject)}</span>
+          <span class="badge badge-amber">${escapeHtml(q.level)}</span>
+          <button class="btn-danger btn-sm" onclick="deleteQuestion('${ex.id}', '${q.id}')">Xóa</button>
+        </div>
+      </div>
+      <div style="font-weight:600;margin-bottom:4px;">${escapeHtml(q.text)}</div>
+      ${extraInfo}
+    </div>`;
+  }).join("");
+}
+
+window.deleteQuestion = function(examId, qId) {
+  const ex = examsData.find(e => e.id === examId);
+  if (!ex) return;
+  ex.questions = ex.questions.filter(q => q.id !== qId);
+  saveExams(examsData);
+  renderAdminExamQuestions();
+  renderExamSummary();
+};
+
+document.getElementById("btnResetDefaultExams").addEventListener("click", () => {
+  if (confirm("Khôi phục lại nguyên trạng 3 đề chuẩn KHTN 6 mặc định?")) {
+    examsData = JSON.parse(JSON.stringify(DEFAULT_EXAMS));
+    saveExams(examsData);
+    populateExamDropdowns();
+    renderAdminExamQuestions();
+    renderAuditBoard();
+  }
+});
+
+// Download Excel Template for Question Bank
+document.getElementById("btnDownloadTemplate").addEventListener("click", () => {
+  const sampleRows = [
+    {
+      "Loai_cau (MCQ/TF/SHORT)": "MCQ",
+      "Phan_mon": "Vật lí",
+      "Chu_de": "Đo lường",
+      "Muc_do": "Nhận biết",
+      "Noi_dung_cau_hoi": "Đơn vị đo chiều dài trong hệ đo lường chính thức là gì?",
+      "Phuong_an_A_hoac_Y_a": "Mét (m)",
+      "Phuong_an_B_hoac_Y_b": "Gam (g)",
+      "Phuong_an_C_hoac_Y_c": "Giây (s)",
+      "Phuong_an_D_hoac_Y_d": "Niutơn (N)",
+      "Dap_an_chuan (MCQ: A/B/C/D hoặc text; TF: D/S/D/S; SHORT: đáp án)": "Mét (m)",
+      "Giai_thich": "Đơn vị chiều dài là mét, kí hiệu m."
+    },
+    {
+      "Loai_cau (MCQ/TF/SHORT)": "TF",
+      "Phan_mon": "Sinh học",
+      "Chu_de": "Tế bào",
+      "Muc_do": "Thông hiểu",
+      "Noi_dung_cau_hoi": "Nhận định sau về tế bào đúng hay sai?",
+      "Phuong_an_A_hoac_Y_a": "Tế bào là đơn vị cấu trúc của cơ thể sống.",
+      "Phuong_an_B_hoac_Y_b": "Tế bào động vật có thành xenlulozơ.",
+      "Phuong_an_C_hoac_Y_c": "Tế bào thực vật có lục lạp.",
+      "Phuong_an_D_hoac_Y_d": "Vi khuẩn là sinh vật nhân sơ.",
+      "Dap_an_chuan (MCQ: A/B/C/D hoặc text; TF: D/S/D/S; SHORT: đáp án)": "D/S/D/D",
+      "Giai_thich": "Tế bào thực vật có lục lạp; tế bào động vật không có thành xenlulozơ."
+    },
+    {
+      "Loai_cau (MCQ/TF/SHORT)": "SHORT",
+      "Phan_mon": "Hóa học",
+      "Chu_de": "Không khí",
+      "Muc_do": "Nhận biết",
+      "Noi_dung_cau_hoi": "Khí nào chiếm khoảng 21% thể tích không khí?",
+      "Phuong_an_A_hoac_Y_a": "",
+      "Phuong_an_B_hoac_Y_b": "",
+      "Phuong_an_C_hoac_Y_c": "",
+      "Phuong_an_D_hoac_Y_d": "",
+      "Dap_an_chuan (MCQ: A/B/C/D hoặc text; TF: D/S/D/S; SHORT: đáp án)": "oxygen",
+      "Giai_thich": "Oxygen chiếm khoảng 21% thể tích không khí."
+    }
+  ];
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(sampleRows);
+  XLSX.utils.book_append_sheet(wb, ws, "Mau_Cau_Hoi_KHTN6");
+  XLSX.writeFile(wb, "Mau_Nhap_Cau_Hoi_KHTN6.xlsx");
+});
+
+// Import Excel Questions
+document.getElementById("excelImportInput").addEventListener("change", (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, { type: "array" });
+      const firstSheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(firstSheet);
+      const targetExamId = document.getElementById("adminExamSelect").value;
+      const targetExam = examsData.find(x => x.id === targetExamId) || examsData[0];
+      let addedCount = 0;
+
+      rows.forEach((r, idx) => {
+        const vals = Object.values(r);
+        const typeStr = String(vals[0] || "MCQ").trim().toUpperCase();
+        const subject = String(vals[1] || "KHTN").trim();
+        const topic = String(vals[2] || "Ôn tập").trim();
+        const level = String(vals[3] || "Nhận biết").trim();
+        const text = String(vals[4] || "").trim();
+        if (!text) return;
+
+        const a = String(vals[5] || "").trim();
+        const b = String(vals[6] || "").trim();
+        const c = String(vals[7] || "").trim();
+        const d = String(vals[8] || "").trim();
+        const ansRaw = String(vals[9] || "").trim();
+        const explain = String(vals[10] || "").trim();
+
+        if (typeStr === "TF") {
+          const flags = ansRaw.split(/[\/|,;\s]+/).filter(Boolean).map(ch => ch.toUpperCase().startsWith("Đ") || ch.toUpperCase() === "T");
+          const stmts = [a, b, c, d].filter(Boolean).map((txt, sI) => ({
+            text: txt,
+            correct: Boolean(flags[sI])
+          }));
+          if (stmts.length > 0) {
+            targetExam.questions.push({
+              id: "IMP_TF_" + Date.now() + "_" + idx,
+              type: "tf", subject, topic, level, text, statements: stmts, explain
+            });
+            addedCount++;
+          }
+        } else if (typeStr === "SHORT") {
+          const accepted = ansRaw.split(/[\/|;]+/).map(s => s.trim()).filter(Boolean);
+          targetExam.questions.push({
+            id: "IMP_SH_" + Date.now() + "_" + idx,
+            type: "short", subject, topic, level, text,
+            answers: accepted.length ? accepted : [ansRaw], explain
+          });
+          addedCount++;
+        } else {
+          const opts = [a, b, c, d].filter(Boolean);
+          let resolvedAns = ansRaw;
+          if (ansRaw.toUpperCase() === "A" && a) resolvedAns = a;
+          else if (ansRaw.toUpperCase() === "B" && b) resolvedAns = b;
+          else if (ansRaw.toUpperCase() === "C" && c) resolvedAns = c;
+          else if (ansRaw.toUpperCase() === "D" && d) resolvedAns = d;
+          if (opts.length >= 2) {
+            targetExam.questions.push({
+              id: "IMP_MCQ_" + Date.now() + "_" + idx,
+              type: "mcq", subject, topic, level, text,
+              options: opts, answer: resolvedAns || opts[0], explain
+            });
+            addedCount++;
+          }
+        }
+      });
+
+      saveExams(examsData);
+      renderAdminExamQuestions();
+      renderExamSummary();
+      alert(`Đã nhập thành công ${addedCount} câu hỏi vào "${targetExam.title}".`);
+    } catch (err) {
+      alert("Không đọc được file Excel. Vui lòng kiểm tra lại định dạng file .xlsx.");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+// Audit Board Renderer
+function renderAuditBoard() {
+  const auditEl = document.getElementById("auditCards");
+  auditEl.innerHTML = examsData.map(ex => {
+    const mcq = ex.questions.filter(q => q.type === "mcq").length;
+    const tf = ex.questions.filter(q => q.type === "tf").length;
+    const sh = ex.questions.filter(q => q.type === "short").length;
+    const nb = ex.questions.filter(q => q.level === "Nhận biết").length;
+    const th = ex.questions.filter(q => q.level === "Thông hiểu").length;
+    const vd = ex.questions.filter(q => q.level === "Vận dụng").length;
+
+    return `<div class="q-card">
+      <div class="q-header">
+        <span class="q-num">${escapeHtml(ex.title)}</span>
+        <span class="badge badge-green">Đã kiểm định đạt chuẩn</span>
+      </div>
+      <p style="font-size:13.5px;margin-bottom:8px;">${escapeHtml(ex.auditNote || "Đảm bảo bám sát yêu cầu cần đạt và SGK KHTN 6.")}</p>
+      <div class="flex-row" style="font-size:13px;">
+        <span class="badge badge-green">MCQ: ${mcq} • Đúng/Sai: ${tf} • Trả lời ngắn: ${sh}</span>
+        <span class="badge badge-amber">Nhận biết: ${nb} • Thông hiểu: ${th} • Vận dụng: ${vd}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// Settings: Password & Webhook
+document.getElementById("btnSavePass").addEventListener("click", () => {
+  const p = document.getElementById("newAdminPass").value.trim();
+  if (p.length < 4) {
+    alert("Mật khẩu cần ít nhất 4 ký tự.");
+    return;
+  }
+  localStorage.setItem(STORAGE_KEYS.PASS, p);
+  document.getElementById("newAdminPass").value = "";
+  alert("Đã cập nhật mật khẩu khu vực giáo viên thành công.");
+});
+
+document.getElementById("btnSaveWebhook").addEventListener("click", () => {
+  const w = document.getElementById("sheetsWebhookUrl").value.trim();
+  localStorage.setItem(STORAGE_KEYS.WEBHOOK, w);
+  alert("Đã lưu cấu hình URL Google Sheets.");
+});
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Initial boot
+populateExamDropdowns();
+</script>
+</body>
+</html>
